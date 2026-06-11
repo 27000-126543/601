@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Noto Sans SC', sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #e2e8f0;
+  background-color: #0d1b2a;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2d2d5e #0d1b2a;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #0d1b2a;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #2d2d5e;
+  border-radius: 3px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #4c1d95;
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-mystic-card/80 backdrop-blur-md border border-mystic-border rounded-xl;
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300 hover:border-arcane-500/50 hover:shadow-[0_0_20px_rgba(124,58,237,0.15)];
+  }
+
+  .magic-btn {
+    @apply relative px-4 py-2 rounded-lg font-medium text-sm
+      bg-gradient-to-r from-arcane-600 to-arcane-700
+      border border-arcane-500/30
+      hover:from-arcane-500 hover:to-arcane-600
+      hover:shadow-[0_0_15px_rgba(124,58,237,0.3)]
+      active:scale-95 transition-all duration-200
+      text-white;
+  }
+
+  .magic-btn-gold {
+    @apply relative px-4 py-2 rounded-lg font-medium text-sm
+      bg-gradient-to-r from-yellow-700 to-yellow-800
+      border border-gold-300/30
+      hover:from-yellow-600 hover:to-yellow-700
+      hover:shadow-[0_0_15px_rgba(255,215,0,0.3)]
+      active:scale-95 transition-all duration-200
+      text-gold-300;
+  }
+
+  .magic-btn-danger {
+    @apply relative px-4 py-2 rounded-lg font-medium text-sm
+      bg-gradient-to-r from-red-800 to-red-900
+      border border-red-500/30
+      hover:from-red-700 hover:to-red-800
+      hover:shadow-[0_0_15px_rgba(220,38,38,0.3)]
+      active:scale-95 transition-all duration-200
+      text-red-200;
+  }
+
+  .stat-value {
+    @apply font-mono text-2xl font-semibold text-gold-300;
+  }
+
+  .stat-label {
+    @apply text-xs text-slate-400 uppercase tracking-wider;
+  }
+
+  .rarity-common { color: #9ca3af; }
+  .rarity-rare { color: #60a5fa; }
+  .rarity-epic { color: #a855f7; }
+  .rarity-legendary { color: #ffd700; }
+
+  .rarity-border-common { border-color: #9ca3af33; }
+  .rarity-border-rare { border-color: #60a5fa55; }
+  .rarity-border-epic { border-color: #a855f755; }
+  .rarity-border-legendary { border-color: #ffd70066; box-shadow: 0 0 10px #ffd70022; }
+
+  .progress-bar {
+    @apply h-2 rounded-full bg-mystic-border overflow-hidden;
+  }
+
+  .progress-fill {
+    @apply h-full rounded-full transition-all duration-500 ease-out;
+  }
+
+  .section-title {
+    @apply font-cinzel text-lg font-semibold text-arcane-200 tracking-wide;
+  }
+
+  .page-enter {
+    animation: slideUp 0.3s ease-out;
+  }
+}
+
+.stars-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.8; }
+}
